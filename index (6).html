@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Track — Small Steps, Big Confidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #8FAF9B;
+    --sage-light: #C4D8CC;
+    --sage-deep: #5E8570;
+    --cream: #FFF7E8;
+    --cream-dark: #F5EDD6;
+    --mustard: #F6C85F;
+    --mustard-deep: #E5AC30;
+    --blue: #8BB8D8;
+    --blue-light: #C3DDF0;
+    --blue-deep: #5990B5;
+    --charcoal: #2F3437;
+    --charcoal-soft: #4A5568;
+    --white: #FFFFFF;
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+    --radius-xl: 48px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Fredoka', sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,247,232,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1.5px solid rgba(143,175,155,0.2);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--sage) 0%, var(--sage-deep) 100%);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-logo-mark svg { width: 24px; height: 24px; }
+
+  .nav-logo-text {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-logo-text span { color: var(--sage-deep); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 15px; font-weight: 500;
+    color: var(--charcoal-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--sage-deep); }
+
+  .nav-cta {
+    background: var(--sage);
+    color: var(--white) !important;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--sage-deep) !important;
+    color: var(--white) !important;
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 5% 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -150px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(139,184,216,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(246,200,95,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white);
+    border: 1.5px solid rgba(143,175,155,0.3);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 13px; font-weight: 600;
+    color: var(--sage-deep);
+    letter-spacing: 0.3px;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge-dot {
+    width: 8px; height: 8px;
+    background: var(--sage);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 5.5vw, 68px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--charcoal);
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 .highlight {
+    color: var(--sage-deep);
+    position: relative;
+  }
+
+  .hero h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0; right: 0;
+    height: 6px;
+    background: var(--mustard);
+    border-radius: 4px;
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  .hero-sub {
+    font-size: 17px; font-weight: 400;
+    color: var(--charcoal-soft);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--sage);
+    color: var(--white);
+    border: none;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(94,133,112,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--sage-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(94,133,112,0.38);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--charcoal);
+    border: 1.5px solid rgba(47,52,55,0.2);
+    padding: 15px 28px;
+    border-radius: 100px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px; font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--sage);
+    background: rgba(143,175,155,0.08);
+  }
+
+  .hero-stats {
+    display: flex; gap: 32px;
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(143,175,155,0.2);
+  }
+
+  .hero-stat-num {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 30px; font-weight: 700;
+    color: var(--charcoal);
+  }
+
+  .hero-stat-label {
+    font-size: 13px; font-weight: 500;
+    color: var(--charcoal-soft);
+    margin-top: 2px;
+  }
+
+  /* Hero Illustration */
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-scene {
+    width: 100%; max-width: 520px;
+    aspect-ratio: 1;
+    position: relative;
+  }
+
+  .scene-bg {
+    width: 100%; height: 100%;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 80px rgba(47,52,55,0.08);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating cards on hero */
+  .float-card {
+    position: absolute;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    box-shadow: 0 8px 32px rgba(47,52,55,0.1);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 600;
+    color: var(--charcoal);
+    animation: floatY 3s ease-in-out infinite;
+    white-space: nowrap;
+    border: 1.5px solid rgba(143,175,155,0.15);
+  }
+
+  .float-card:nth-child(2) { animation-delay: 1s; }
+  .float-card:nth-child(3) { animation-delay: 2s; }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .fc-top-left { top: -20px; left: -30px; }
+  .fc-top-right { top: 30px; right: -30px; }
+  .fc-bottom { bottom: 20px; left: -20px; }
+
+  .fc-icon {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 90px 5%; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--sage-deep);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(30px, 3.8vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--charcoal-soft);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .section-header { margin-bottom: 56px; }
+
+  .section-header.centered {
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  /* ── WHY PARENTS ── */
+  .why-section { background: var(--white); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .why-card {
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    border: 1.5px solid rgba(143,175,155,0.15);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: rgba(143,175,155,0.08);
+    border-radius: 0 var(--radius-lg) 0 80px;
+  }
+
+  .why-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(47,52,55,0.1);
+  }
+
+  .why-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .why-card h3 {
+    font-size: 20px; font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+  }
+
+  .why-card p {
+    font-size: 15px; color: var(--charcoal-soft); line-height: 1.65;
+  }
+
+  /* ── PROGRAMS ── */
+  .programs-section { background: var(--cream); }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .program-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+
+  .program-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(47,52,55,0.12);
+  }
+
+  .program-header {
+    padding: 36px 32px 28px;
+  }
+
+  .program-age-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+
+  .program-card h3 {
+    font-size: 24px; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .program-card p {
+    font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.6;
+  }
+
+  .program-body {
+    background: var(--white);
+    padding: 24px 32px 28px;
+  }
+
+  .program-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .program-features li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 500; color: var(--charcoal-soft);
+  }
+
+  .pf-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .prog-cta {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 100px;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+
+  .prog-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ── METHOD ── */
+  .method-section { background: var(--white); }
+
+  .method-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .method-steps {
+    display: flex; flex-direction: column; gap: 28px;
+  }
+
+  .method-step {
+    display: flex; gap: 20px;
+    align-items: flex-start;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .method-step:hover, .method-step.active {
+    background: var(--cream);
+    border-color: rgba(143,175,155,0.25);
+  }
+
+  .step-num {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px; font-weight: 700;
+    background: var(--sage-light);
+    color: var(--sage-deep);
+  }
+
+  .step-content h4 {
+    font-size: 18px; font-weight: 700; color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+
+  .step-content p {
+    font-size: 14px; color: var(--charcoal-soft); line-height: 1.65;
+  }
+
+  .method-visual {
+    background: var(--cream);
+    border-radius: var(--radius-xl);
+    padding: 48px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 420px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── MONTESSORI ── */
+  .montessori-section {
+    background: var(--charcoal);
+    position: relative; overflow: hidden;
+  }
+
+  .montessori-section::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(143,175,155,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .mont-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .mont-content .section-tag { color: var(--sage-light); }
+  .mont-content .section-title { color: var(--white); }
+  .mont-content .section-sub { color: rgba(255,255,255,0.65); }
+  .mont-content .section-header { margin-bottom: 40px; }
+
+  .mont-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 36px;
+  }
+
+  .mont-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 14px; font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .mont-pill:hover { background: rgba(255,255,255,0.14); }
+
+  .mont-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+
+  .mont-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    transition: background 0.2s;
+  }
+
+  .mont-card:hover { background: rgba(255,255,255,0.1); }
+
+  .mont-card-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .mont-card h4 {
+    font-size: 16px; font-weight: 700; color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .mont-card p {
+    font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6;
+  }
+
+  /* ── TEACHERS ── */
+  .teachers-section { background: var(--cream); }
+
+  .teachers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .teacher-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 1.5px solid rgba(143,175,155,0.12);
+  }
+
+  .teacher-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(47,52,55,0.1);
+  }
+
+  .teacher-avatar {
+    width: 100%; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px;
+    position: relative;
+  }
+
+  .teacher-info { padding: 20px; }
+
+  .teacher-info h4 {
+    font-size: 17px; font-weight: 700; color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .teacher-role {
+    font-size: 13px; color: var(--sage-deep); font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .teacher-country {
+    font-size: 12px; color: var(--charcoal-soft);
+  }
+
+  .teacher-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+  }
+
+  .teacher-tag {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 100px;
+    background: rgba(143,175,155,0.15);
+    color: var(--sage-deep);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testi-section { background: var(--white); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testi-card {
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    border: 1.5px solid rgba(143,175,155,0.15);
+    display: flex; flex-direction: column;
+    transition: transform 0.25s;
+  }
+
+  .testi-card:hover { transform: translateY(-4px); }
+
+  .testi-stars {
+    display: flex; gap: 4px; margin-bottom: 16px;
+    color: var(--mustard-deep); font-size: 18px;
+  }
+
+  .testi-quote {
+    font-size: 15px; color: var(--charcoal); line-height: 1.7;
+    flex: 1; font-style: italic; margin-bottom: 24px;
+  }
+
+  .testi-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .testi-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-size: 14px; font-weight: 700; color: var(--charcoal); }
+  .testi-meta { font-size: 12px; color: var(--charcoal-soft); }
+
+  /* ── TRIAL CTA ── */
+  .trial-section {
+    background: var(--sage);
+    position: relative; overflow: hidden;
+  }
+
+  .trial-section::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.08); border-radius: 50%;
+  }
+
+  .trial-section::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: rgba(246,200,95,0.2); border-radius: 50%;
+  }
+
+  .trial-inner {
+    text-align: center;
+    position: relative; z-index: 1;
+  }
+
+  .trial-inner .section-tag { color: rgba(255,255,255,0.7); }
+
+  .trial-inner h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; color: var(--white);
+    margin-bottom: 16px; line-height: 1.15;
+  }
+
+  .trial-inner p {
+    font-size: 17px; color: rgba(255,255,255,0.8); line-height: 1.7;
+    max-width: 520px; margin: 0 auto 40px;
+  }
+
+  .trial-form {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap; max-width: 580px; margin: 0 auto;
+  }
+
+  .trial-input {
+    flex: 1; min-width: 200px;
+    padding: 16px 20px;
+    border: none; border-radius: 100px;
+    background: rgba(255,255,255,0.95);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; color: var(--charcoal);
+    outline: none;
+    box-shadow: 0 4px 20px rgba(47,52,55,0.12);
+  }
+
+  .trial-input::placeholder { color: rgba(47,52,55,0.45); }
+
+  .btn-mustard {
+    background: var(--mustard);
+    color: var(--charcoal);
+    border: none;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(229,172,48,0.4);
+  }
+
+  .btn-mustard:hover {
+    background: var(--mustard-deep);
+    transform: translateY(-2px);
+  }
+
+  .trial-badges {
+    display: flex; gap: 24px; justify-content: center;
+    margin-top: 24px; flex-wrap: wrap;
+  }
+
+  .trial-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85);
+  }
+
+  /* ── FAQ ── */
+  .faq-section { background: var(--cream); }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .faq-item {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    border: 1.5px solid rgba(143,175,155,0.15);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .faq-q {
+    padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 15px; font-weight: 600; color: var(--charcoal);
+    user-select: none;
+  }
+
+  .faq-arrow {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: var(--cream);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: transform 0.25s;
+    color: var(--sage-deep);
+  }
+
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    display: none;
+    padding: 0 24px 20px;
+    font-size: 14px; color: var(--charcoal-soft); line-height: 1.7;
+  }
+
+  .faq-item.open .faq-a { display: block; }
+
+  .faq-side {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 40px;
+    border: 1.5px solid rgba(143,175,155,0.15);
+    position: sticky; top: 100px;
+    text-align: center;
+  }
+
+  .faq-side-icon { font-size: 56px; margin-bottom: 20px; }
+
+  .faq-side h3 {
+    font-size: 24px; font-weight: 700; color: var(--charcoal);
+    margin-bottom: 12px;
+  }
+
+  .faq-side p {
+    font-size: 15px; color: var(--charcoal-soft); line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px;
+    background: var(--cream);
+    border-radius: var(--radius-md);
+    border: 1.5px solid rgba(143,175,155,0.15);
+  }
+
+  .contact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 14px; background: var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .contact-item h4 { font-size: 15px; font-weight: 700; color: var(--charcoal); margin-bottom: 4px; }
+  .contact-item p { font-size: 14px; color: var(--charcoal-soft); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .form-field { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-field label {
+    font-size: 13px; font-weight: 600; color: var(--charcoal-soft);
+  }
+
+  .form-field input, .form-field select, .form-field textarea {
+    padding: 13px 16px;
+    border: 1.5px solid rgba(143,175,155,0.25);
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; color: var(--charcoal);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: var(--sage);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 60px 5% 36px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--white); margin-bottom: 12px;
+  }
+
+  .footer-brand p {
+    font-size: 14px; line-height: 1.7; max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px; font-weight: 600;
+    color: var(--white); margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-col ul li a {
+    font-size: 14px; color: rgba(255,255,255,0.5);
+    text-decoration: none; transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--sage-light); }
+
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; flex-wrap: wrap; gap: 12px;
+  }
+
+  .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--sage-light); }
+
+  /* ── UTILITIES ── */
+  .arrow-icon { font-size: 18px; line-height: 1; }
+
+  /* Mobile hamburger */
+  .nav-toggle {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    flex-direction: column; gap: 5px; padding: 4px;
+  }
+
+  .nav-toggle span {
+    display: block; width: 22px; height: 2px;
+    background: var(--charcoal); border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 100px; }
+    .hero-sub, .section-sub { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { display: none; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .programs-grid { grid-template-columns: 1fr 1fr; }
+    .teachers-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr 1fr; }
+    .method-layout, .mont-layout, .faq-layout, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .mont-cards { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+    section { padding: 64px 5%; }
+    .why-grid { grid-template-columns: 1fr; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .teachers-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .mont-cards { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="Little Track home">
+    <div class="nav-logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 20 Q8 12 12 10 Q16 8 19 4" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <circle cx="12" cy="9" r="2.5" fill="rgba(255,255,255,0.85)"/>
+        <path d="M9 16 L15 16" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">Little <span>Track</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#method">Our Method</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#trial" class="nav-cta">Book Free Trial</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home" aria-label="Hero">
+  <div class="hero-content">
+    <div class="hero-badge" aria-label="Status">
+      <span class="hero-badge-dot" aria-hidden="true"></span>
+      Montessori-Inspired Online Learning
+    </div>
+    <h1>Small Steps,<br><span class="highlight">Big Confidence</span></h1>
+    <p class="hero-sub">
+      Montessori-inspired English learning for children through interactive online classes, sensory activities, and personalized guidance — for ages 4 to 15.
+    </p>
+    <div class="hero-actions">
+      <a href="#trial" class="btn-primary">
+        Book Free Trial <span class="arrow-icon" aria-hidden="true">→</span>
+      </a>
+      <a href="#programs" class="btn-secondary">
+        Explore Programs
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">1,200+</div>
+        <div class="hero-stat-label">Happy Learners</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">98%</div>
+        <div class="hero-stat-label">Parent Satisfaction</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-label">Expert Teachers</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <!-- Float cards -->
+    <div class="float-card fc-top-left">
+      <div class="fc-icon" style="background:rgba(143,175,155,0.15);">📚</div>
+      <div>
+        <div style="font-size:11px;color:#8FAF9B;font-weight:700;margin-bottom:2px">TODAY'S LESSON</div>
+        <div>Storytelling Time</div>
+      </div>
+    </div>
+    <div class="float-card fc-top-right">
+      <div class="fc-icon" style="background:rgba(246,200,95,0.2);">⭐</div>
+      <div>
+        <div style="font-size:11px;color:#E5AC30;font-weight:700;margin-bottom:2px">ACHIEVEMENT</div>
+        <div>Word Explorer!</div>
+      </div>
+    </div>
+    <div class="float-card fc-bottom">
+      <div class="fc-icon" style="background:rgba(139,184,216,0.2);">🎯</div>
+      <div>
+        <div style="font-size:11px;color:#5990B5;font-weight:700;margin-bottom:2px">PROGRESS</div>
+        <div>Level 3 Unlocked</div>
+      </div>
+    </div>
+
+    <!-- Main scene -->
+    <div class="hero-scene">
+      <div class="scene-bg">
+        <svg viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <!-- Background hills -->
+          <ellipse cx="260" cy="480" rx="340" ry="100" fill="#C4D8CC" opacity="0.35"/>
+          <ellipse cx="360" cy="500" rx="240" ry="80" fill="#8FAF9B" opacity="0.2"/>
+
+          <!-- Winding path -->
+          <path d="M80 420 Q130 380 180 350 Q230 320 240 270 Q250 220 290 190 Q330 160 350 120" stroke="#5E8570" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="12 8" opacity="0.7"/>
+
+          <!-- Ground -->
+          <ellipse cx="260" cy="450" rx="180" ry="30" fill="#C4D8CC" opacity="0.5"/>
+
+          <!-- Books -->
+          <rect x="100" y="390" width="28" height="36" rx="4" fill="#8BB8D8"/>
+          <rect x="104" y="393" width="20" height="30" rx="2" fill="white" opacity="0.6"/>
+          <rect x="130" y="394" width="22" height="32" rx="4" fill="#F6C85F"/>
+
+          <!-- Alphabet blocks -->
+          <rect x="220" y="310" width="32" height="32" rx="6" fill="#F6C85F"/>
+          <text x="236" y="330" font-family="Fredoka,sans-serif" font-size="16" font-weight="700" fill="#2F3437" text-anchor="middle">A</text>
+          <rect x="258" y="314" width="28" height="28" rx="6" fill="#8BB8D8"/>
+          <text x="272" y="333" font-family="Fredoka,sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">B</text>
+
+          <!-- Plant/leaf -->
+          <rect x="320" y="350" width="6" height="50" rx="3" fill="#5E8570"/>
+          <ellipse cx="340" cy="350" rx="22" ry="30" fill="#8FAF9B" transform="rotate(-30 340 350)"/>
+          <ellipse cx="308" cy="355" rx="18" ry="25" fill="#5E8570" transform="rotate(20 308 355)"/>
+
+          <!-- Stars -->
+          <text x="310" y="240" font-size="20" opacity="0.8">⭐</text>
+          <text x="160" y="280" font-size="14" opacity="0.6">✨</text>
+          <text x="380" y="200" font-size="16" opacity="0.7">🌟</text>
+
+          <!-- Tablet -->
+          <rect x="340" y="290" width="70" height="52" rx="8" fill="#2F3437"/>
+          <rect x="344" y="294" width="62" height="40" rx="4" fill="#8BB8D8" opacity="0.8"/>
+          <rect x="350" y="300" width="50" height="28" rx="2" fill="white" opacity="0.9"/>
+          <!-- tiny screen content -->
+          <rect x="353" y="303" width="20" height="3" rx="1.5" fill="#8FAF9B"/>
+          <rect x="353" y="309" width="30" height="2" rx="1" fill="#CBD5E0"/>
+          <rect x="353" y="314" width="24" height="2" rx="1" fill="#CBD5E0"/>
+          <circle cx="375" cy="340" r="4" fill="#C4D8CC"/>
+
+          <!-- Child figure (simplified) -->
+          <!-- body -->
+          <circle cx="200" cy="310" r="22" fill="#FFF7E8"/>
+          <circle cx="200" cy="290" r="16" fill="#F5EDD6"/>
+          <!-- shirt -->
+          <path d="M182 315 Q185 330 200 332 Q215 330 218 315 L200 320Z" fill="#8FAF9B"/>
+          <!-- hair -->
+          <path d="M185 284 Q190 278 200 278 Q210 278 215 284 Q217 280 213 276 Q207 272 200 272 Q193 272 187 276 Q183 280 185 284Z" fill="#5E8570"/>
+          <!-- eyes -->
+          <circle cx="195" cy="290" r="2" fill="#2F3437"/>
+          <circle cx="205" cy="290" r="2" fill="#2F3437"/>
+          <!-- smile -->
+          <path d="M196 296 Q200 300 204 296" stroke="#2F3437" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- book held -->
+          <rect x="212" y="305" width="22" height="28" rx="3" fill="#F6C85F"/>
+          <rect x="215" y="308" width="16" height="22" rx="1" fill="white" opacity="0.8"/>
+
+          <!-- Speech bubble -->
+          <rect x="220" y="265" width="80" height="28" rx="12" fill="white"/>
+          <path d="M232 293 L224 302 L244 293Z" fill="white"/>
+          <text x="260" y="283" font-family="Fredoka,sans-serif" font-size="13" fill="#2F3437" text-anchor="middle">Hello! 👋</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY PARENTS ── -->
+<section class="why-section" id="why" aria-labelledby="why-heading">
+  <div class="section-header">
+    <span class="section-tag">Why Little Track</span>
+    <h2 class="section-title" id="why-heading">Why Parents Choose<br>Little Track</h2>
+    <p class="section-sub">We believe English learning should feel like an adventure — not a chore. Here's what makes us different.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(143,175,155,0.18);">🌿</div>
+      <h3>Montessori Philosophy</h3>
+      <p>Every lesson honors the child's natural curiosity. We follow the child's pace, encouraging independence and intrinsic motivation — not just test scores.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(246,200,95,0.2);">👨‍👩‍👧</div>
+      <h3>Parent Involvement</h3>
+      <p>We keep parents as partners. Detailed progress reports, parent workshops, and weekly takeaways help learning continue long after class ends.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(139,184,216,0.18);">🖥️</div>
+      <h3>Interactive Online Classes</h3>
+      <p>Live sessions designed for young learners: games, songs, storytelling, and real conversation practice — all from the comfort of home.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(246,200,95,0.2);">🧩</div>
+      <h3>Hands-On Exploration</h3>
+      <p>Sensory activity kits sent to your door. Children touch, build, and create — reinforcing vocabulary in multi-sensory ways that actually stick.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(143,175,155,0.18);">🎯</div>
+      <h3>Child-Centered Teaching</h3>
+      <p>No one-size-fits-all. Each child gets a personalized learning path crafted by trained educators who understand developmental stages deeply.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(139,184,216,0.18);">💬</div>
+      <h3>Real Confidence Builders</h3>
+      <p>From first words to fluent conversations, we celebrate every milestone. Children leave lessons feeling capable, proud, and ready to speak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMS ── -->
+<section class="programs-section" id="programs" aria-labelledby="programs-heading">
+  <div class="section-header centered">
+    <span class="section-tag">Age-Appropriate Programs</span>
+    <h2 class="section-title" id="programs-heading">Find the Perfect Program</h2>
+    <p class="section-sub">Thoughtfully designed for every stage of childhood, from curious toddlers to confident pre-teens.</p>
+  </div>
+
+  <div class="programs-grid">
+    <!-- Seedlings 4-6 -->
+    <div class="program-card" style="border-color:rgba(143,175,155,0.4);">
+      <div class="program-header" style="background: linear-gradient(135deg, #5E8570 0%, #8FAF9B 100%);">
+        <div class="program-age-badge" style="background:rgba(255,255,255,0.22); color:white;">Ages 4 – 6</div>
+        <h3>Little Seedlings 🌱</h3>
+        <p>A gentle, play-first introduction to English. Songs, simple stories, and sensory play build a foundation of love for language.</p>
+      </div>
+      <div class="program-body">
+        <ul class="program-features">
+          <li><div class="pf-check" style="background:rgba(143,175,155,0.15); color:#5E8570;">✓</div> Phonics through songs & movement</li>
+          <li><div class="pf-check" style="background:rgba(143,175,155,0.15); color:#5E8570;">✓</div> 30-min live sessions, 2×/week</li>
+          <li><div class="pf-check" style="background:rgba(143,175,155,0.15); color:#5E8570;">✓</div> Monthly sensory activity kit</li>
+          <li><div class="pf-check" style="background:rgba(143,175,155,0.15); color:#5E8570;">✓</div> Parent participation sessions</li>
+        </ul>
+        <a href="#trial" class="prog-cta" style="background:rgba(143,175,155,0.15); color:#5E8570;">Book Free Trial →</a>
+      </div>
+    </div>
+
+    <!-- Explorers 7-10 -->
+    <div class="program-card" style="border-color:rgba(246,200,95,0.5);">
+      <div class="program-header" style="background: linear-gradient(135deg, #E5AC30 0%, #F6C85F 100%);">
+        <div class="program-age-badge" style="background:rgba(255,255,255,0.22); color:white;">Ages 7 – 10</div>
+        <h3>Young Explorers 🧭</h3>
+        <p>Storytelling, creative writing, and conversation projects that build real communicative confidence step by step.</p>
+      </div>
+      <div class="program-body">
+        <ul class="program-features">
+          <li><div class="pf-check" style="background:rgba(246,200,95,0.2); color:#E5AC30;">✓</div> Project-based storytelling units</li>
+          <li><div class="pf-check" style="background:rgba(246,200,95,0.2); color:#E5AC30;">✓</div> 45-min live sessions, 2×/week</li>
+          <li><div class="pf-check" style="background:rgba(246,200,95,0.2); color:#E5AC30;">✓</div> Reading journal & book packs</li>
+          <li><div class="pf-check" style="background:rgba(246,200,95,0.2); color:#E5AC30;">✓</div> Monthly progress report</li>
+        </ul>
+        <a href="#trial" class="prog-cta" style="background:rgba(246,200,95,0.2); color:#E5AC30;">Book Free Trial →</a>
+      </div>
+    </div>
+
+    <!-- Leaders 11-15 -->
+    <div class="program-card" style="border-color:rgba(139,184,216,0.4);">
+      <div class="program-header" style="background: linear-gradient(135deg, #5990B5 0%, #8BB8D8 100%);">
+        <div class="program-age-badge" style="background:rgba(255,255,255,0.22); color:white;">Ages 11 – 15</div>
+        <h3>Confident Leaders 🚀</h3>
+        <p>Debate, public speaking, essay craft and academic English that prepare students for global opportunities ahead.</p>
+      </div>
+      <div class="program-body">
+        <ul class="program-features">
+          <li><div class="pf-check" style="background:rgba(139,184,216,0.18); color:#5990B5;">✓</div> Academic writing & debate skills</li>
+          <li><div class="pf-check" style="background:rgba(139,184,216,0.18); color:#5990B5;">✓</div> 60-min live sessions, 2×/week</li>
+          <li><div class="pf-check" style="background:rgba(139,184,216,0.18); color:#5990B5;">✓</div> 1:1 mentor check-ins monthly</li>
+          <li><div class="pf-check" style="background:rgba(139,184,216,0.18); color:#5990B5;">✓</div> International exam prep</li>
+        </ul>
+        <a href="#trial" class="prog-cta" style="background:rgba(139,184,216,0.18); color:#5990B5;">Book Free Trial →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LEARNING METHOD ── -->
+<section class="method-section" id="method" aria-labelledby="method-heading">
+  <div class="method-layout">
+    <div>
+      <div class="section-header" style="margin-bottom:36px">
+        <span class="section-tag">Our Approach</span>
+        <h2 class="section-title" id="method-heading">How Children Learn<br>at Little Track</h2>
+        <p class="section-sub">A four-stage cycle that mirrors how children naturally learn — through exploration, play, connection, and reflection.</p>
+      </div>
+
+      <div class="method-steps">
+        <div class="method-step active" onclick="this.parentElement.querySelectorAll('.method-step').forEach(s=>s.classList.remove('active')); this.classList.add('active')">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Explore & Discover</h4>
+            <p>Every lesson begins with curiosity. Children are invited to explore a theme — animals, nature, family — through rich sensory materials and open-ended questions.</p>
+          </div>
+        </div>
+        <div class="method-step" onclick="this.parentElement.querySelectorAll('.method-step').forEach(s=>s.classList.remove('active')); this.classList.add('active')">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Practice Through Play</h4>
+            <p>Language is absorbed through games, role-play, songs, and storytelling. No drilling, no rote memorization — just joyful repetition that feels like fun.</p>
+          </div>
+        </div>
+        <div class="method-step" onclick="this.parentElement.querySelectorAll('.method-step').forEach(s=>s.classList.remove('active')); this.classList.add('active')">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Connect & Communicate</h4>
+            <p>Children use new language in real contexts: sharing ideas, asking questions, and expressing themselves. Communication builds confidence that lasts.</p>
+          </div>
+        </div>
+        <div class="method-step" onclick="this.parentElement.querySelectorAll('.method-step').forEach(s=>s.classList.remove('active')); this.classList.add('active')">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Reflect & Celebrate</h4>
+            <p>We celebrate every step forward. Children reflect on what they've learned, teachers share insights, and parents see real progress they can feel proud of.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-visual" aria-hidden="true">
+      <svg viewBox="0 0 340 380" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:340px;">
+        <!-- Outer circle -->
+        <circle cx="170" cy="190" r="140" stroke="#C4D8CC" stroke-width="1.5" stroke-dasharray="8 6"/>
+        <!-- Inner circle -->
+        <circle cx="170" cy="190" r="90" fill="rgba(196,216,204,0.15)" stroke="#C4D8CC" stroke-width="1"/>
+
+        <!-- Center -->
+        <circle cx="170" cy="190" r="38" fill="#8FAF9B"/>
+        <text x="170" y="186" font-family="Fredoka,sans-serif" font-size="13" font-weight="600" fill="white" text-anchor="middle">Little</text>
+        <text x="170" y="202" font-family="Fredoka,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.8)" text-anchor="middle">Track</text>
+
+        <!-- Step 1 - top -->
+        <circle cx="170" cy="60" r="32" fill="#5E8570"/>
+        <text x="170" y="56" font-family="Fredoka,sans-serif" font-size="10" fill="rgba(255,255,255,0.75)" text-anchor="middle">STEP 1</text>
+        <text x="170" y="70" font-family="Fredoka,sans-serif" font-size="12" font-weight="600" fill="white" text-anchor="middle">Explore</text>
+        <text x="170" y="105" font-family="Inter,sans-serif" font-size="10" fill="#5E8570" text-anchor="middle">& Discover</text>
+
+        <!-- Step 2 - right -->
+        <circle cx="300" cy="190" r="32" fill="#E5AC30"/>
+        <text x="300" y="186" font-family="Fredoka,sans-serif" font-size="10" fill="rgba(255,255,255,0.75)" text-anchor="middle">STEP 2</text>
+        <text x="300" y="200" font-family="Fredoka,sans-serif" font-size="12" font-weight="600" fill="white" text-anchor="middle">Practice</text>
+        <text x="300" y="237" font-family="Inter,sans-serif" font-size="10" fill="#E5AC30" text-anchor="middle">Through Play</text>
+
+        <!-- Step 3 - bottom -->
+        <circle cx="170" cy="320" r="32" fill="#5990B5"/>
+        <text x="170" y="316" font-family="Fredoka,sans-serif" font-size="10" fill="rgba(255,255,255,0.75)" text-anchor="middle">STEP 3</text>
+        <text x="170" y="330" font-family="Fredoka,sans-serif" font-size="12" font-weight="600" fill="white" text-anchor="middle">Connect</text>
+        <text x="170" y="363" font-family="Inter,sans-serif" font-size="10" fill="#5990B5" text-anchor="middle">& Communicate</text>
+
+        <!-- Step 4 - left -->
+        <circle cx="40" cy="190" r="32" fill="#C4D8CC"/>
+        <text x="40" y="186" font-family="Fredoka,sans-serif" font-size="10" fill="rgba(47,52,55,0.7)" text-anchor="middle">STEP 4</text>
+        <text x="40" y="200" font-family="Fredoka,sans-serif" font-size="12" font-weight="600" fill="#2F3437" text-anchor="middle">Reflect</text>
+        <text x="40" y="237" font-family="Inter,sans-serif" font-size="10" fill="#5E8570" text-anchor="middle">& Celebrate</text>
+
+        <!-- Arrows between steps (arc paths) -->
+        <path d="M 200 75 Q 270 90 283 160" stroke="#5E8570" stroke-width="2" fill="none" marker-end="url(#arrowhead)" opacity="0.6"/>
+        <path d="M 283 222 Q 270 290 200 307" stroke="#E5AC30" stroke-width="2" fill="none" marker-end="url(#arrowhead2)" opacity="0.6"/>
+        <path d="M 140 307 Q 72 290 58 222" stroke="#5990B5" stroke-width="2" fill="none" marker-end="url(#arrowhead3)" opacity="0.6"/>
+        <path d="M 58 160 Q 72 90 140 75" stroke="#5E8570" stroke-width="2" fill="none" marker-end="url(#arrowhead4)" opacity="0.6"/>
+
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M1 1L6 4L1 7" stroke="#5E8570" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="arrowhead2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M1 1L6 4L1 7" stroke="#E5AC30" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="arrowhead3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M1 1L6 4L1 7" stroke="#5990B5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="arrowhead4" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M1 1L6 4L1 7" stroke="#5E8570" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── MONTESSORI + ONLINE ── -->
+<section class="montessori-section" id="montessori" aria-labelledby="mont-heading">
+  <div class="mont-layout">
+    <div class="mont-content">
+      <div class="section-header">
+        <span class="section-tag">The Best of Both Worlds</span>
+        <h2 class="section-title" id="mont-heading">Montessori Meets<br>Modern Technology</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,0.6);">We take the timeless wisdom of Montessori education and bring it to life in an online environment — without losing what makes it magical.</p>
+      </div>
+
+      <div class="mont-pills">
+        <span class="mont-pill">Child-Led Learning</span>
+        <span class="mont-pill">Intrinsic Motivation</span>
+        <span class="mont-pill">Mixed-Age Thinking</span>
+        <span class="mont-pill">Prepared Environment</span>
+        <span class="mont-pill">Live Interaction</span>
+        <span class="mont-pill">Sensory Materials</span>
+        <span class="mont-pill">Uninterrupted Work</span>
+        <span class="mont-pill">Real-World Context</span>
+      </div>
+    </div>
+
+    <div class="mont-cards">
+      <div class="mont-card">
+        <div class="mont-card-icon">🖥️</div>
+        <h4>Live Online Classes</h4>
+        <p>Real-time sessions with expert teachers, small group sizes, and rich interactive tools.</p>
+      </div>
+      <div class="mont-card">
+        <div class="mont-card-icon">📦</div>
+        <h4>Sensory Activity Kits</h4>
+        <p>Physical materials sent monthly — letter tiles, texture cards, story puppets, and more.</p>
+      </div>
+      <div class="mont-card">
+        <div class="mont-card-icon">📊</div>
+        <h4>Progress Tracking</h4>
+        <p>Detailed dashboards and narrative reports that show how your child is truly growing.</p>
+      </div>
+      <div class="mont-card">
+        <div class="mont-card-icon">🤝</div>
+        <h4>Parent Partnership</h4>
+        <p>Weekly takeaway activities to continue the learning journey together at home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MEET TEACHERS ── -->
+<section class="teachers-section" id="teachers" aria-labelledby="teachers-heading">
+  <div class="section-header centered">
+    <span class="section-tag">Our Team</span>
+    <h2 class="section-title" id="teachers-heading">Meet Our Teachers</h2>
+    <p class="section-sub">Trained Montessori educators with a passion for helping children fall in love with language.</p>
+  </div>
+
+  <div class="teachers-grid">
+    <div class="teacher-card">
+      <div class="teacher-avatar" style="background:linear-gradient(135deg,#C4D8CC 0%,#8FAF9B 100%);">
+        <span style="font-size:56px;">👩‍🏫</span>
+      </div>
+      <div class="teacher-info">
+        <h4>Ms. Sarah K.</h4>
+        <div class="teacher-role">Early Childhood Lead</div>
+        <div class="teacher-country">🇬🇧 Cambridge, UK · 9 yrs exp.</div>
+        <div class="teacher-tags">
+          <span class="teacher-tag">Ages 4–6</span>
+          <span class="teacher-tag">Phonics</span>
+          <span class="teacher-tag">Montessori</span>
+        </div>
+      </div>
+    </div>
+    <div class="teacher-card">
+      <div class="teacher-avatar" style="background:linear-gradient(135deg,#FAE8C0 0%,#F6C85F 100%);">
+        <span style="font-size:56px;">👨‍🏫</span>
+      </div>
+      <div class="teacher-info">
+        <h4>Mr. Daniel W.</h4>
+        <div class="teacher-role">Storytelling Specialist</div>
+        <div class="teacher-country">🇦🇺 Melbourne, AU · 7 yrs exp.</div>
+        <div class="teacher-tags">
+          <span class="teacher-tag">Ages 7–10</span>
+          <span class="teacher-tag">Creative Writing</span>
+          <span class="teacher-tag">Drama</span>
+        </div>
+      </div>
+    </div>
+    <div class="teacher-card">
+      <div class="teacher-avatar" style="background:linear-gradient(135deg,#C3DDF0 0%,#8BB8D8 100%);">
+        <span style="font-size:56px;">👩‍💼</span>
+      </div>
+      <div class="teacher-info">
+        <h4>Ms. Amara O.</h4>
+        <div class="teacher-role">Academic English Coach</div>
+        <div class="teacher-country">🇨🇦 Toronto, CA · 11 yrs exp.</div>
+        <div class="teacher-tags">
+          <span class="teacher-tag">Ages 11–15</span>
+          <span class="teacher-tag">Debate</span>
+          <span class="teacher-tag">Exam Prep</span>
+        </div>
+      </div>
+    </div>
+    <div class="teacher-card">
+      <div class="teacher-avatar" style="background:linear-gradient(135deg,#E8F5E1 0%,#C4D8CC 100%);">
+        <span style="font-size:56px;">🧑‍🏫</span>
+      </div>
+      <div class="teacher-info">
+        <h4>Ms. Lily T.</h4>
+        <div class="teacher-role">Sensory Learning Expert</div>
+        <div class="teacher-country">🇳🇿 Auckland, NZ · 6 yrs exp.</div>
+        <div class="teacher-tags">
+          <span class="teacher-tag">Ages 4–8</span>
+          <span class="teacher-tag">Sensory Play</span>
+          <span class="teacher-tag">SEND</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testi-section" id="testimonials" aria-labelledby="testi-heading">
+  <div class="section-header centered">
+    <span class="section-tag">Parent Stories</span>
+    <h2 class="section-title" id="testi-heading">Families Love Little Track</h2>
+    <p class="section-sub">Don't just take our word for it — here's what parents are saying.</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+      <p class="testi-quote">"My daughter used to be terrified of speaking English. After just 3 months with Little Track, she's leading conversations with her grandparents abroad. I still can't believe the transformation."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(143,175,155,0.2); font-size:22px;">👩</div>
+        <div>
+          <div class="testi-name">Priya M.</div>
+          <div class="testi-meta">Mum of Anya, 7 · Singapore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+      <p class="testi-quote">"The sensory kits are a game-changer. My son looks forward to 'English Day' all week. The teacher is warm, patient, and clearly trained in how children's brains actually work."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(246,200,95,0.2); font-size:22px;">👨</div>
+        <div>
+          <div class="testi-name">Marco B.</div>
+          <div class="testi-meta">Dad of Leo, 5 · Italy</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+      <p class="testi-quote">"We tried four other online English programs before Little Track. Nothing comes close. The Montessori approach means our daughter genuinely wants to learn — no bribing required!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(139,184,216,0.2); font-size:22px;">👩</div>
+        <div>
+          <div class="testi-name">Yuna K.</div>
+          <div class="testi-meta">Mum of Hana, 9 · South Korea</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRIAL REGISTRATION ── -->
+<section class="trial-section" id="trial" aria-labelledby="trial-heading">
+  <div class="trial-inner">
+    <span class="section-tag">Free Trial Class</span>
+    <h2 id="trial-heading">Start Your Child's Journey<br>with a Free Class</h2>
+    <p>No commitment, no pressure. Just one joyful class to see if Little Track is the right fit for your family.</p>
+    <div class="trial-form" role="form" aria-label="Trial registration">
+      <input class="trial-input" type="text" placeholder="Child's name" aria-label="Child's name" autocomplete="given-name">
+      <input class="trial-input" type="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email">
+      <button class="btn-mustard" type="submit" aria-label="Book free trial class">Book Free Trial →</button>
+    </div>
+    <div class="trial-badges">
+      <span class="trial-badge">✓ Free, no credit card needed</span>
+      <span class="trial-badge">✓ 30-minute live session</span>
+      <span class="trial-badge">✓ Expert Montessori teacher</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq-section" id="faq" aria-labelledby="faq-heading">
+  <div class="faq-layout">
+    <div>
+      <div class="section-header" style="margin-bottom:36px">
+        <span class="section-tag">Common Questions</span>
+        <h2 class="section-title" id="faq-heading">Frequently Asked<br>Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open" onclick="this.classList.toggle('open')">
+          <div class="faq-q">
+            What age groups do you cater to?
+            <span class="faq-arrow" aria-hidden="true">▾</span>
+          </div>
+          <div class="faq-a">Little Track offers three programs: Little Seedlings (ages 4–6), Young Explorers (7–10), and Confident Leaders (11–15). Each program is carefully designed to match the developmental stage, attention span, and learning needs of that age group.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q">
+            How are the online classes structured?
+            <span class="faq-arrow" aria-hidden="true">▾</span>
+          </div>
+          <div class="faq-a">All classes are live via video conferencing with small groups (max 6 children) or one-on-one options. Sessions run 2 times per week — 30 minutes for Seedlings, 45 for Explorers, and 60 for Leaders. Each class combines warm-up, core activity, story or game, and a short reflection.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q">
+            What are the sensory activity kits?
+            <span class="faq-arrow" aria-hidden="true">▾</span>
+          </div>
+          <div class="faq-a">Each month, enrolled families receive a themed kit in the post — filled with hands-on materials that reinforce that month's vocabulary and concepts. Past kits have included letter sand trays, story puppets, nature exploration cards, and creative craft sets. They're designed to extend learning beyond screen time.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q">
+            What if my child is a complete beginner?
+            <span class="faq-arrow" aria-hidden="true">▾</span>
+          </div>
+          <div class="faq-a">Wonderful! Most of our students begin with zero or very little English. Our Montessori approach is specifically designed to build from zero in a way that feels natural and joyful — never intimidating. Your child will be placed in the right group after a brief welcome assessment.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q">
+            How much does it cost?
+            <span class="faq-arrow" aria-hidden="true">▾</span>
+          </div>
+          <div class="faq-a">Pricing varies by program and session format. Group classes start from €149/month, and private sessions are available from €65/hour. All plans include the monthly sensory kit and progress reports. Book a free trial to discuss the best option for your family.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q">
+            How do you track my child's progress?
+            <span class="faq-arrow" aria-hidden="true">▾</span>
+          </div>
+          <div class="faq-a">You receive a monthly narrative progress report from your child's teacher, plus access to a parent dashboard showing skill milestones, attendance, and teacher notes. We also run a short parent-teacher call every term so you can ask questions and celebrate growth together.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-side">
+      <div class="faq-side-icon" aria-hidden="true">💬</div>
+      <h3>Still have questions?</h3>
+      <p>Our friendly team is happy to answer anything about our programs, schedule, pricing, or how to get started.</p>
+      <a href="#contact" class="btn-primary" style="display:inline-flex; font-size:15px; padding:14px 28px;">Talk to Us →</a>
+      <div style="margin-top:20px; padding-top:20px; border-top:1px solid rgba(143,175,155,0.2);">
+        <div style="font-size:13px; color:#8FAF9B; font-weight:600; margin-bottom:6px;">Response time</div>
+        <div style="font-size:15px; font-weight:700; color:#2F3437;">Within 4 hours ⚡</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="section-header" style="margin-bottom:48px">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title" id="contact-heading">We'd Love to Hear<br>From You</h2>
+    <p class="section-sub">Whether you have questions or you're ready to book — we're here for you.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📧</div>
+          <div>
+            <h4>Email Us</h4>
+            <p>hello@littletrack.com<br>We reply within 4 hours</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📱</div>
+          <div>
+            <h4>WhatsApp</h4>
+            <p>+1 (555) 123-4567<br>Available Mon–Sat, 9am–6pm</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">🌐</div>
+          <div>
+            <h4>Social Media</h4>
+            <p>@littletrack.english<br>Instagram · Facebook · YouTube</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">🕐</div>
+          <div>
+            <h4>Office Hours</h4>
+            <p>Monday – Saturday<br>9:00 AM – 7:00 PM (GMT+1)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form" role="form" aria-label="Contact form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="parent-name">Your Name</label>
+            <input id="parent-name" type="text" placeholder="e.g. Sarah Johnson" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Email Address</label>
+            <input id="contact-email" type="email" placeholder="sarah@email.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="child-age">Child's Age Group</label>
+          <select id="child-age">
+            <option value="">Select age group...</option>
+            <option>4–6 years (Little Seedlings)</option>
+            <option>7–10 years (Young Explorers)</option>
+            <option>11–15 years (Confident Leaders)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Tell us a little about your child and how we can help..."></textarea>
+        </div>
+        <button class="btn-primary" type="submit" style="width:100%; justify-content:center; font-size:16px;">
+          Send Message →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>🌿 Little Track</h3>
+      <p>Montessori-inspired English learning for children aged 4–15. Small steps, big confidence — every single day.</p>
+      <div style="margin-top:20px; display:flex; gap:12px;">
+        <span style="font-size:20px; cursor:pointer;" aria-label="Instagram">📸</span>
+        <span style="font-size:20px; cursor:pointer;" aria-label="Facebook">📘</span>
+        <span style="font-size:20px; cursor:pointer;" aria-label="YouTube">▶️</span>
+        <span style="font-size:20px; cursor:pointer;" aria-label="WhatsApp">💬</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#programs">Little Seedlings (4–6)</a></li>
+        <li><a href="#programs">Young Explorers (7–10)</a></li>
+        <li><a href="#programs">Confident Leaders (11–15)</a></li>
+        <li><a href="#trial">Free Trial Class</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#why">Our Story</a></li>
+        <li><a href="#method">Our Method</a></li>
+        <li><a href="#teachers">Our Teachers</a></li>
+        <li><a href="#contact">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Parent Portal</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Little Track English Course. All rights reserved.</p>
+    <div style="display:flex; gap:24px;">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 20
+      ? '0 4px 24px rgba(47,52,55,0.08)'
+      : 'none';
+  }, { passive: true });
+
+  // Form submit feedback
+  document.querySelectorAll('button[type="submit"]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      const orig = btn.textContent;
+      btn.textContent = '✓ Sent! We\'ll be in touch soon.';
+      btn.disabled = true;
+      btn.style.opacity = '0.8';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }, 3000);
+    });
+  });
+
+  // Animate elements on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.why-card, .program-card, .teacher-card, .testi-card, .mont-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
